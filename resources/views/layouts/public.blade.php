@@ -17,36 +17,45 @@
 
     <!-- Barra superior -->
 
-    <nav class="bg-red-700 shadow-lg">
+    <nav class="bg-red-700 shadow">
 
-        <div class="max-w-7xl mx-auto">
+        <div class="container mx-auto flex justify-between items-center py-5">
 
-            <div class="flex justify-between items-center py-4 px-6">
+            <h1 class="text-3xl font-bold text-white">
 
-                <h1 class="text-3xl font-bold text-yellow-300">
-                    🍽 The Restaurant
-                </h1>
+                🍽 The Restaurant
 
-                <div class="space-x-8 text-white">
+            </h1>
 
-                    <a href="/" class="hover:text-yellow-300">Inicio</a>
+            <div class="space-x-8 text-white">
 
-                    <a href="#">Menú</a>
+                <a href="{{ route('home') }}">Inicio</a>
 
-                    <a href="#">Reserva</a>
+                <a href="#">Menú del Día</a>
 
-                    <a href="#">Contáctanos</a>
+                <a href="#">Reservas</a>
 
-                    <a href="#">Sobre Nosotros</a>
+                <a href="#">Contáctanos</a>
 
-                    <a href="{{ route('login') }}"
-                        class="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-300">
+                <a href="#">Sobre Nosotros</a>
 
-                        Iniciar sesión
+                @guest
 
+                    <a href="{{ route('login') }}">
+                        Login
                     </a>
 
-                </div>
+                    <a href="{{ route('register') }}">
+                        Registrarse
+                    </a>
+
+                @else
+
+                    <a href="{{ route('dashboard') }}">
+                        Mi Perfil
+                    </a>
+
+                @endguest
 
             </div>
 
