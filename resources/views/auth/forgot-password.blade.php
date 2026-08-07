@@ -1,25 +1,58 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+@extends('layouts.auth')
+@section('title','Recuperar Contraseña')
+@section('content')
+
+<h2 class="text-4xl font-bold mb-2">
+    Recuperar Contraseña
+</h2>
+
+<p class="text-gray-500 mb-8 leading-relaxed">
+    ¿Olvidaste tu contraseña?
+    <br><br>
+    Ingresa tu correo electrónico y te enviaremos un enlace para restablecerla.
+</p>
+
+@if(session('status'))
+    <div class="bg-green-100 border border-green-300 text-green-700 rounded-lg p-4 mb-6">
+        {{ session('status') }}
+    </div>
+@endif
+
+<form method="POST" action="{{ route('password.email') }}">
+    @csrf
+    <div class="mb-6">
+        <label class="block font-semibold mb-2">
+            Correo electrónico
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email') }}"
+            required
+            autofocus
+            class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-red-600 focus:outline-none">
+
+        @error('email')
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
     </div>
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <button
+        type="submit"
+        class="w-full bg-red-700 hover:bg-red-800 text-white py-3 rounded-lg font-semibold transition">
+        Enviar enlace de recuperación
+    </button>
+</form>
 
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
+<div class="text-center mt-8">
+    <a
+        href="{{ route('login') }}"
+        class="text-red-700 font-semibold hover:underline">
+        ← Volver al inicio de sesión
+    </a>
+</div>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@endsection

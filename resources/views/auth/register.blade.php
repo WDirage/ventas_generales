@@ -1,107 +1,180 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+@extends('layouts.auth')
+@section('title','Registro')
+@section('content')
 
-        <!-- Nombre -->
-        <div>
-            <x-input-label for="name" :value="__('Nombre')" />
-            <x-text-input id="name" class="block mt-1 w-full"
-                type="text"
-                name="name"
-                :value="old('name')"
-                required
-                autofocus
-                autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+<h2 class="text-4xl font-bold mb-2">
+    Crear Cuenta
+</h2>
 
-        <!-- Correo -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Correo electrónico')" />
-            <x-text-input id="email" class="block mt-1 w-full"
-                type="email"
-                name="email"
-                :value="old('email')"
-                required
-                autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<p class="text-gray-500 mb-8">
+    Completa los siguientes datos para registrarte.
+</p>
 
-        <!-- DNI -->
-        <div class="mt-4">
-            <x-input-label for="dni" :value="__('DNI')" />
-            <x-text-input id="dni" class="block mt-1 w-full"
-                type="text"
-                name="dni"
-                :value="old('dni')"
-                maxlength="8"
-                required />
-            <x-input-error :messages="$errors->get('dni')" class="mt-2" />
-        </div>
+<form method="POST" action="{{ route('register') }}">
 
-        <!-- Teléfono -->
-        <div class="mt-4">
-            <x-input-label for="phone" :value="__('Teléfono')" />
-            <x-text-input id="phone" class="block mt-1 w-full"
-                type="text"
-                name="phone"
-                :value="old('phone')"
-                maxlength="9"
-                required />
-            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
-        </div>
+    @csrf
 
-        <!-- Dirección -->
-        <div class="mt-4">
-            <x-input-label for="address" :value="__('Dirección')" />
-            <x-text-input id="address" class="block mt-1 w-full"
-                type="text"
-                name="address"
-                :value="old('address')"
-                required />
-            <x-input-error :messages="$errors->get('address')" class="mt-2" />
-        </div>
+    <!-- Nombre -->
 
-        <!-- Contraseña -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Contraseña')" />
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Nombre completo
+        </label>
 
-            <x-text-input id="password"
-                class="block mt-1 w-full"
-                type="password"
-                name="password"
-                required
-                autocomplete="new-password" />
+        <input
+            type="text"
+            name="name"
+            value="{{ old('name') }}"
+            required
+            autofocus
+            class="w-full border rounded-lg px-4 py-3">
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+        @error('name')
 
-        <!-- Confirmar contraseña -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirmar contraseña')" />
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
 
-            <x-text-input id="password_confirmation"
-                class="block mt-1 w-full"
-                type="password"
-                name="password_confirmation"
-                required
-                autocomplete="new-password" />
+    <!-- Correo -->
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Correo electrónico
+        </label>
 
-        <div class="flex items-center justify-end mt-6">
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email') }}"
+            required
+            class="w-full border rounded-lg px-4 py-3">
 
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900"
-                href="{{ route('login') }}">
-                ¿Ya tienes una cuenta?
-            </a>
+        @error('email')
 
-            <x-primary-button class="ms-4">
-                Registrarse
-            </x-primary-button>
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
 
-        </div>
+    <!-- DNI -->
 
-    </form>
-</x-guest-layout>
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            DNI
+        </label>
+
+        <input
+            type="text"
+            name="dni"
+            maxlength="8"
+            value="{{ old('dni') }}"
+            required
+            class="w-full border rounded-lg px-4 py-3">
+
+        @error('dni')
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <!-- Teléfono -->
+
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Teléfono
+        </label>
+
+        <input
+            type="text"
+            name="phone"
+            maxlength="9"
+            value="{{ old('phone') }}"
+            required
+            class="w-full border rounded-lg px-4 py-3">
+
+        @error('phone')
+
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <!-- Dirección -->
+
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Dirección
+        </label>
+
+        <input
+            type="text"
+            name="address"
+            value="{{ old('address') }}"
+            required
+            class="w-full border rounded-lg px-4 py-3">
+
+        @error('address')
+
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <!-- Contraseña -->
+
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Contraseña
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            required
+            class="w-full border rounded-lg px-4 py-3">
+        @error('password')
+
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <!-- Confirmar contraseña -->
+
+    <div class="mb-6">
+        <label class="block font-semibold mb-2">
+            Confirmar contraseña
+        </label>
+
+        <input
+            type="password"
+            name="password_confirmation"
+            required
+            class="w-full border rounded-lg px-4 py-3">
+    </div>
+
+    <button
+        type="submit"
+        class="w-full bg-red-700 hover:bg-red-800 text-white py-3 rounded-lg font-semibold transition">
+
+        Crear Cuenta
+    </button>
+</form>
+
+<div class="text-center mt-8">
+    ¿Ya tienes una cuenta?
+    <a
+        href="{{ route('login') }}"
+        class="text-red-700 font-semibold hover:underline">
+        Inicia sesión
+    </a>
+</div>
+
+@endsection

@@ -13,10 +13,6 @@ use App\Http\Controllers\Admin\ReporteController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -33,14 +29,6 @@ Route::middleware('auth')->group(function () {
         ->name('carrito.vaciar');
     Route::post('/carrito/confirmar', [CarritoController::class, 'confirmar'])
         ->name('carrito.confirmar');
-    Route::get('/carrito', [CarritoController::class, 'index'])
-        ->name('carrito.index');
-    Route::post('/carrito/agregar', [CarritoController::class, 'agregar'])
-        ->name('carrito.agregar');
-    Route::post('/carrito/eliminar', [CarritoController::class, 'eliminar'])
-        ->name('carrito.eliminar');
-    Route::post('/carrito/vaciar', [CarritoController::class, 'vaciar'])
-        ->name('carrito.vaciar');
     Route::post('/carrito/actualizar', [CarritoController::class, 'actualizar'])
         ->name('carrito.actualizar');
     Route::post('/carrito/confirmar', [CarritoController::class, 'confirmar'])

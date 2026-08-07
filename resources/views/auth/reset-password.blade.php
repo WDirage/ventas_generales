@@ -1,39 +1,98 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+@extends('layouts.auth')
+@section('title','Restablecer Contraseña')
+@section('content')
 
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+<h2 class="text-4xl font-bold mb-2">
+    Restablecer Contraseña
+</h2>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<p class="text-gray-500 mb-8">
+    Ingresa una nueva contraseña para tu cuenta.
+</p>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+<form method="POST" action="{{ route('password.store') }}">
+    @csrf
+    <input
+        type="hidden"
+        name="token"
+        value="{{ $request->route('token') }}">
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+    <!-- Correo -->
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Correo electrónico
+        </label>
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email', $request->email) }}"
+            required
+            autofocus
+            class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-red-600 focus:outline-none">
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+        @error('email')
+
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <!-- Contraseña -->
+
+    <div class="mb-4">
+        <label class="block font-semibold mb-2">
+            Nueva contraseña
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            required
+            class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-red-600 focus:outline-none">
+
+        @error('password')
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <!-- Confirmar contraseña -->
+
+    <div class="mb-6">
+        <label class="block font-semibold mb-2">
+            Confirmar contraseña
+        </label>
+
+        <input
+            type="password"
+            name="password_confirmation"
+            required
+            class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-red-600 focus:outline-none">
+
+        @error('password_confirmation')
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <button
+        type="submit"
+        class="w-full bg-red-700 hover:bg-red-800 text-white py-3 rounded-lg font-semibold transition">
+        Restablecer Contraseña
+    </button>
+</form>
+
+<div class="text-center mt-8">
+    <a
+        href="{{ route('login') }}"
+        class="text-red-700 font-semibold hover:underline">
+        ← Volver al inicio de sesión
+    </a>
+</div>
+
+@endsection

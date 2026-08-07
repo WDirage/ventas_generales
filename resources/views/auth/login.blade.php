@@ -1,47 +1,96 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.auth')
+@section('title','Iniciar Sesión')
+@section('content')
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<h2 class="text-4xl font-bold mb-2">
+    Iniciar Sesión
+</h2>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<p class="text-gray-500 mb-8">
+    Ingresa tus credenciales para continuar.
+</p>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+@if(session('status'))
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+<div class="bg-green-100 border border-green-300 text-green-700 rounded-lg p-4 mb-6">
+    {{ session('status') }}
+</div>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+@endif
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+<form
+    method="POST"
+    action="{{ route('login') }}">
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+    @csrf
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    <div class="mb-5">
+        <label class="block font-semibold mb-2">
+            Correo electrónico
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email') }}"
+            required
+            autofocus
+            class="w-full border rounded-lg px-4 py-3">
+
+        @error('email')
+
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+    <div class="mb-5">
+
+        <label class="block font-semibold mb-2">
+            Contraseña
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            required
+            class="w-full border rounded-lg px-4 py-3">
+        @error('password')
+
+            <p class="text-red-600 text-sm mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+    <div class="flex justify-between items-center mb-8">
+        <label class="flex items-center gap-2">
+            <input
+                type="checkbox"
+                name="remember">
+            Recordarme
+        </label>
+
+        @if(Route::has('password.request'))
+            <a
+                href="{{ route('password.request') }}"
+                class="text-red-700 hover:underline">
+                ¿Olvidaste tu contraseña?
+            </a>
+        @endif
+    </div>
+    <button
+        class="w-full bg-red-700 hover:bg-red-800 text-white py-3 rounded-lg font-semibold transition">
+        Iniciar Sesión
+    </button>
+</form>
+
+<div class="text-center mt-8">
+    ¿No tienes cuenta?
+    <a
+        href="{{ route('register') }}"
+        class="text-red-700 font-semibold hover:underline">
+        Regístrate aquí
+    </a>
+</div>
+@endsection
